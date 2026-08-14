@@ -1058,6 +1058,85 @@ body[data-theme="dark"] .job-desc i {
 .hero-image-wrapper {
   position: relative;
   display: inline-block;
+  animation: heroFloat 5s ease-in-out infinite;
+}
+
+@keyframes heroFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.hero-photo-flip-card {
+  width: 400px;
+  height: 400px;
+  perspective: 1000px;
+  position: relative;
+  z-index: 2;
+  cursor: pointer;
+}
+
+.hero-photo-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform-style: preserve-3d;
+}
+
+.hero-photo-flip-card:hover .hero-photo-inner,
+.hero-photo-flip-card.flipped .hero-photo-inner {
+  transform: rotateY(180deg);
+}
+
+.hero-photo-front,
+.hero-photo-back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border: var(--border-width) solid var(--border);
+  box-shadow: 8px 8px 0 var(--border);
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.hero-photo-front {
+  background: var(--accent);
+}
+
+.hero-photo-back {
+  background: var(--yellow);
+  transform: rotateY(180deg);
+}
+
+.flip-hint-badge {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: #ffd93d;
+  color: #000;
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border: 2px solid #000;
+  box-shadow: 2px 2px 0 #000;
+  z-index: 5;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 2px;
+  transition: transform 0.2s ease;
+}
+
+.hero-photo-flip-card:hover .flip-hint-badge {
+  transform: scale(1.1);
 }
 
 .hero-photo {
@@ -2046,12 +2125,25 @@ body[data-theme="dark"] .stat-number {
 
 .map-pirate-overlay {
   position: absolute;
-  bottom: -60px;
-  left: -13px;
-  width: 200px;
-  height: auto;
+  bottom: 20px;
+  left: 20px;
+  width: 105px;
+  height: 105px;
+  object-fit: cover;
+  object-position: center 10%;
+  border-radius: 50%;
+  border: 4px solid var(--border);
+  box-shadow: 5px 5px 0 var(--border);
+  background: #ffd93d;
   z-index: 1000;
-  pointer-events: none;
+  pointer-events: auto;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.map-pirate-overlay:hover {
+  transform: scale(1.18) rotate(-6deg);
+  box-shadow: 7px 7px 0 var(--border);
 }
 
 /* Leaflet popup styling */
